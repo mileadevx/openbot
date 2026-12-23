@@ -30,7 +30,7 @@ jobs:
   # because a commit message is something anybody can write.
   metadata:
     name: classify
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       pull-requests: read
@@ -118,7 +118,7 @@ jobs:
     name: verify
     needs: metadata
     if: needs.metadata.outputs.is_release == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Reading the releases is all the decision below needs.
     permissions:
       contents: read
@@ -251,7 +251,7 @@ jobs:
     name: checks needed
     needs: [metadata, verify]
     if: needs.metadata.outputs.is_release == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # The decision waits up to 40 minutes for main's CI on the parent while it is still running.
     timeout-minutes: 50
     permissions:
@@ -392,7 +392,7 @@ jobs:
       !cancelled() && needs.metadata.outputs.is_release == 'true' &&
       needs.verify.result == 'success' && needs.images.result == 'success' &&
       needs.image-list.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       id-token: write
@@ -600,7 +600,7 @@ jobs:
     if: >-
       !cancelled() && needs.metadata.outputs.is_release == 'true' &&
       needs.verify.result == 'success' && needs.images.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -651,7 +651,7 @@ jobs:
     if: >-
       !cancelled() && needs.metadata.outputs.prerelease == 'true' &&
       needs.github-release.result == 'success' && needs.desktop.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: write
@@ -719,7 +719,7 @@ jobs:
     if: >-
       !cancelled() && needs.metadata.outputs.final_from_candidate == 'true' &&
       needs.github-release.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
@@ -813,7 +813,7 @@ jobs:
       !cancelled() && github.ref == 'refs/heads/main' &&
       needs.metadata.outputs.is_release == 'true' &&
       needs.github-release.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
