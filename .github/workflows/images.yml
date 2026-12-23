@@ -57,7 +57,7 @@ jobs:
   # after twenty images have been pushed without it.
   components:
     name: components
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       components: ${{ steps.components.outputs.components }}
       tags: ${{ steps.tags.outputs.tags }}
@@ -160,7 +160,7 @@ jobs:
   backend-images:
     name: OpenBot images
     needs: components
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: read
@@ -297,7 +297,7 @@ jobs:
   component-manifests:
     name: ${{ matrix.image }} manifest
     needs: [components, component-images]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
@@ -407,7 +407,7 @@ jobs:
   manifest:
     name: manifest
     needs: [components, backend-images, component-manifests]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       artifact: container-images
     steps:

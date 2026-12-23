@@ -17,7 +17,7 @@ concurrency:
 jobs:
   release-tag:
     name: Dispatched from a release tag
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     # No environment and no secrets: a branch dispatch stops here, before reviewers are asked.
     steps:
